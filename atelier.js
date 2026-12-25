@@ -191,8 +191,13 @@ el('clearPiece').onclick=()=>{
 function notice(txt){el('studioNotice').textContent=txt;sheet.scrollTop=sheet.scrollHeight}
 function save(){
  draw()
- const link=document.createElement('a');link.download='Fadas-Artesas-casamento.png';link.href=art.toDataURL('image/png');link.click()
+ const png=art.toDataURL('image/png')
+ el('artImage').src=png
+ el('downloadPNG').href=png
+ el('portrait').showModal()
 }
+el('closePortrait').onclick=()=>el('portrait').close()
+el('portrait').onclick=e=>{if(e.target===el('portrait'))el('portrait').close()}
 el('saveArt').onclick=el('saveAgain').onclick=save
 el('copyArt').onclick=async()=>{try{await navigator.clipboard.writeText(el('brief').value);notice('Mensagem copiada. Cole no Direct e anexe a prévia.')}catch{el('brief').select();notice('Copie o texto selecionado e cole no Direct.')}}
 let tilted=false,big=false,drag=null

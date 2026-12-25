@@ -57,3 +57,8 @@
 #startStudio{gap:5px;padding:12px;font-size:13px}#startStudio svg{width:19px;height:19px}
 }
 @media(max-height:520px) and (orientation:landscape){.atelier{grid-template-rows:42px minmax(0,1fr)}.sheet{padding:12px 4%}.sheet>small,#studio h2{display:none}.stepFoot{padding:5px}.halo,.object3d{width:56dvh;margin-top:-24px}.tools{bottom:3px}.tools button{padding:5px 8px}.steps button{font-size:12px}}
+
+#portrait{background:#143827;color:#fff7e8;border-radius:20px;width:min(95vw,660px);text-align:center;padding:42px 20px 22px;max-height:96dvh}
+#portrait img{display:block;width:min(100%,60dvh);aspect-ratio:1;margin:0 auto 18px;filter:drop-shadow(0 9px 14px #071d17aa)}
+#portrait p{margin:12px auto 0;font-size:13px;max-width:355px}#closePortrait{position:absolute;top:6px;right:10px;font:28px Arial;width:40px;height:40px}
+#portrait a{padding:13px 28px}
