@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fadas Artesãs · Bordados personalizados por Aléxia</title><meta name="description" content="Retratos bordados, porta-alianças, porta-maternidade, crochê e pinturas sob encomenda com Aléxia."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atelier.css?v=2">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fadas Artesãs · Bordados personalizados por Aléxia</title><meta name="description" content="Retratos bordados, porta-alianças, porta-maternidade, crochê e pinturas sob encomenda com Aléxia."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atelier.css?v=3">
 <body id="inicio">
 <style>
 #encanto{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate;color:#f8da95;overflow:hidden}
@@ -9,6 +9,7 @@ html.magic #encanto{display:block;animation:safety 5s steps(1,end) forwards}
 #spirit{position:absolute;left:50%;top:47%;width:min(77vw,44vh,360px);transform:translate(-50%,-50%);text-align:center}
 #spirit svg{display:block;width:100%;height:auto;overflow:visible}
 #spirit .signature{font:500 clamp(38px,min(11vw,7vh),64px)/1 var(--serif);white-space:nowrap;letter-spacing:-.045em;color:#fff4d7;margin-top:-3%}
+#spirit .credit{font:400 clamp(12px,1.65vh,15px)/1.4 "DM Sans",sans-serif;letter-spacing:.09em;color:#f1daaa;margin-top:12px}
 #skip{position:absolute;right:clamp(16px,4vw,64px);bottom:max(26px,env(safe-area-inset-bottom));color:#fff1d1;font-size:14px;padding:12px 16px;border:1px solid #f4d48b61;border-radius:40px}
 #replay{font-size:14px;color:var(--gold)}
 @media(max-width:600px){footer{flex-wrap:wrap;row-gap:24px}#replay{order:3;width:100%}}
@@ -46,7 +47,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 </g>
 <g stroke="#70512f" stroke-width="1.2" opacity=".8"><path d="M139 118L156 121M144 124Q134 141 110 152M150 125Q150 146 172 156M147 129Q146 147 137 159M143 75Q155 77 163 65M164 76q2 2 4 0"/></g>
 <g id="cast"><path fill="url(#silk)" d="M152 94Q163 92 181 89L199 75L203 79L185 97L155 104Z"/><path stroke="#ffe5a3" stroke-width="2.4" stroke-linecap="round" d="M195 85L235 39"/><circle cx="201" cy="78" r="4" fill="#ffde8f"/><path id="tip" fill="#fff3cb" d="M235 25Q236 38 246 39Q236 40 235 53Q234 40 224 39Q234 38 235 25"/></g>
-</g></svg><div class="signature">Fadas Artesãs</div></div>
+</g></svg><div class="signature">Fadas Artesãs</div><div class="credit">feito por Alexia Guimarães</div></div>
 <canvas id="glitter" aria-hidden="true"></canvas><button id="skip">Pular abertura &nbsp; →</button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
@@ -81,10 +82,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 </div>
 <div class="paper"><div class="sheet">
 <small>✧ &nbsp; Casamento</small><h2 id="studioTitle">Monte seu bordado</h2>
-<div class="steps"><button>Nomes</button><button>Flores</button><button>Acabamento</button></div>
-<div class="options">
+<div class="steps"><button>Modelos</button><button>Nomes</button><button>Flores</button><button>Acabamento</button></div>
+<div class="options"><p class="guide">Comece do zero ou escolha uma das peças da Aléxia como inspiração. Depois, personalize cada detalhe.</p><div id="models"></div></div>
+<div class="options" hidden>
 <div class="pair"><label>Noiva<input id="bride" placeholder="Nome da noiva" maxlength="32" autocomplete="off"></label><label>Noivo<input id="groom" placeholder="Nome do noivo" maxlength="32" autocomplete="off"></label></div>
 <div class="join"><label>Entre os nomes<select id="between"><option>&amp;</option><option>e</option><option>♡</option><option>+</option></select></label><label>Data <em>opcional</em><input type="date" id="wedDate" min="1900-01-01" max="2199-12-31"></label></div>
+<label class="verse">Frase ou versículo <em>opcional</em><input id="verse" maxlength="72" placeholder="Ex.: O amor é paciente, o amor é bondoso"></label>
 <h4>Estilo da letra</h4><div class="samples" id="fonts"></div>
 <h4>Cor da linha <span id="toneName"></span></h4><div class="colors" id="tones"></div>
 </div>
@@ -94,10 +97,10 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 <h4>Composição</h4><div class="choices" id="shapes"></div>
 </div>
 <div class="options" hidden>
-<h4>Tecido</h4><div class="choices" id="cloths"></div>
+<div class="linenTag"><i></i>Tecido em linho natural</div><h4>Desenho central</h4><div class="choices" id="motifs"></div>
 <h4>Detalhe para as alianças</h4><div class="choices" id="bows"></div>
 <h4>Disposição dos nomes</h4><div class="choices" id="layouts"></div>
-<button id="clearPiece">Limpar bastidor</button>
+<h4>Formato da data</h4><div class="choices" id="dates"></div><button id="clearPiece">Limpar bastidor</button>
 </div>
 <div class="options" hidden>
 <h3>Do desenho à agulha</h3><p>Salve a prévia e envie a imagem com a mensagem pelo Direct. A Aléxia confirma os detalhes, o valor e o prazo com você.</p>
@@ -108,4 +111,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 </div>
 <div class="stepFoot"><button id="prevStep" aria-label="Etapa anterior">←</button><button id="nextStep"></button><a id="sendArt" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener" hidden>Abrir Direct ↗</a><div>Prévia ilustrativa. Cores e pontos podem variar na peça feita à mão.</div></div>
 </div></div></div><dialog id="portrait" aria-label="Salvar imagem do bordado"><button id="closePortrait" aria-label="Fechar prévia">×</button><img id="artImage" alt="Bordado personalizado para salvar"><a class="cta" id="downloadPNG" download="Fadas-Artesas-casamento.png">Baixar PNG ↓</a><p>No celular, você também pode segurar a imagem e escolher a opção de salvar.</p></dialog></dialog>
-<script src="app.js?v=fada2"></script><script src="atelier.js?v=2"></script></body></html>
+<script src="app.js?v=fada2"></script><script src="atelier.js?v=3"></script></body></html>

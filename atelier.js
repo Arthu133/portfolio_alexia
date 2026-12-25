@@ -6,11 +6,11 @@ const fonts=['Allura','Great Vibes','Parisienne','Sacramento','Cormorant Garamon
 const labels=['Leve','Clássica','Romântica','Manuscrita','Editorial','Tradicional']
 const tones=['Verde floresta','Café','Ouro antigo','Vinho','Azul profundo','Rosa antigo','Grafite']
 const inks=['#234b35','#714329','#98711e','#85283f','#254767','#a24b58','#393537']
-const flowers=['Sem flores','Rosas','Margaridas','Lavandas','Cerejeiras','Jardim misto']
-const palettes=['Rosé','Azul-sereno','Lavanda','Terracota','Campestre','Marfim']
-const shades=[['#ba586c','#efabb0','#f3cfb5'],['#345e9c','#7fabc6','#f5e7d8'],['#624581','#a58ac0','#d1afd3'],['#ab432e','#d68b51','#f5c491'],['#b43048','#f7bd3a','#548fc1'],['#d6be91','#fff8e5','#f0e0c9']]
-const shapes=['Guirlanda','Dois ramos','Arco inferior','Cantos'],cloths=['Linho natural','Marfim','Rosé'],bows=['Sem laço','Laço de cetim','Laço e alianças'],layouts=['Automática','Uma linha','Duas linhas']
-const initial={fonts:0,tones:0,blooms:0,palettes:0,shapes:0,cloths:0,bows:0,layouts:0}
+const flowers=['Sem flores','Rosas','Margaridas','Lavandas','Cerejeiras','Jardim misto','Folhagens']
+const palettes=['Rosé','Azul-sereno','Lavanda','Terracota','Campestre','Marfim','Rubi','Branco e verde']
+const shades=[['#ba586c','#efabb0','#f3cfb5'],['#345e9c','#7fabc6','#f5e7d8'],['#624581','#a58ac0','#d1afd3'],['#ab432e','#d68b51','#f5c491'],['#b43048','#f7bd3a','#548fc1'],['#d6be91','#fff8e5','#f0e0c9'],['#922436','#c83d38','#da6951'],['#fffdf6','#e9e5d7','#fcfcf4']]
+const shapes=['Guirlanda','Dois ramos','Arco inferior','Cantos','Topo e base','Laterais','Meia-lua','Diagonal','Ramos de oliveira'],bows=['Sem laço','Laço de cetim'],layouts=['Automática','Uma linha','Duas linhas','Iniciais','Monograma'],motifs=['Sem desenho','Nossa Senhora','Casal de noivos'],dates=['DD.MM.AAAA','DD/MM/AAAA','DD.MM.AA']
+const initial={fonts:0,tones:0,blooms:0,palettes:0,shapes:0,bows:0,layouts:0,motifs:0,dates:0,models:0}
 let state={...initial},step=0,c=face,seed=1,frame=0
 const tau=2*Math.PI,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 const circle=(x,y,r,fill)=>{c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill()}
@@ -19,8 +19,8 @@ function at(x,y,ang,scale,fn){c.save();c.translate(x,y);c.rotate(ang);c.scale(sc
 const texture=document.createElement('canvas');texture.width=texture.height=1400
 let cloth=-1
 function linen(){
- if(cloth!==state.cloths){
- cloth=state.cloths;c=texture.getContext('2d');seed=377
+ if(cloth===-1){
+ cloth=0;c=texture.getContext('2d');seed=377
  circle(700,700,700,'#693c1a')
  let wood=c.createLinearGradient(0,0,1200,1300)
  ;['#a5662e','#f4cc8e','#b67538','#e8b97a','#905127'].forEach((v,i)=>wood.addColorStop(i/4,v))
@@ -28,7 +28,7 @@ function linen(){
  for(let i=0;i<1450;i++){
   c.beginPath();let a=rand()*tau;c.arc(700,700,657+rand()*39,a,a+rand()*.28);c.strokeStyle=rand()>.44?'#5e32121e':'#ffedbb3d';c.lineWidth=rand()*2;c.stroke()
  }
- circle(700,700,660,'#75401e');circle(700,700,655,['#eee3cd','#fff9ea','#fae2de'][cloth])
+ circle(700,700,660,'#75401e');circle(700,700,655,'#eee3cd')
  c.save();c.clip()
  for(let j=0;j<1400;j+=4){
  c.fillStyle='rgba(111,78,46,'+(.035+rand()*.08)+')';c.fillRect(0,j,1400,1.6);c.fillRect(j,0,1.6,1400)
@@ -71,8 +71,56 @@ function bloom(type,col){
  circle(0,0,12,'#955522')
  for(let i=0;i<21;i++){let a=rand()*tau,r=rand()*12;circle(Math.cos(a)*r,Math.sin(a)*r,2.6,i%2?'#ffd567':'#d6932b')}
 }
+function vines(){
+ const pairs=[[[270,1],[90,1]],[[0,1],[180,1]],[[180,1]],[[230,1],[50,1]],[[135,1],[45,1]]][state.shapes-4]
+ const color=shades[state.palettes],a=state.shapes===6?53:state.shapes===8?39:36
+ const point=t=>[510*Math.cos(t),510*Math.sin(t)]
+ for(const [deg] of pairs){
+  let start=(deg-a)*Math.PI/180,end=(deg+a)*Math.PI/180
+  c.beginPath();c.arc(0,0,510,start,end);c.lineWidth=4;c.strokeStyle='#596438';c.stroke()
+  for(let j=0;j<18;j++){
+   let t=start+(end-start)*j/17,dir=j<9?-1:1
+   at(...point(t),t+(dir===1?Math.PI:0)+(j%2?.54:-.64),.67+.27*Math.sin(j*.63)**2,()=>{
+    satin(74,14,j%3?'#748657':'#536c3b')
+    if(j%3===0){path('M0 0L-26 -49','#637141',2);circle(-26,-50,8,'#fdf8df')}
+   })
+  }
+  if(state.blooms!==6){
+   let n=state.shapes===6?9:state.shapes===8?4:5
+   for(let i=0;i<n;i++){
+    let frac=i/(n-1),t=start+(end-start)*(.14+.72*frac)
+    at(...point(t),t+1.55,(.69+.53*Math.sin(frac*Math.PI))*(n>6?.84:1),()=>{c.translate(i%2?18:-13,0);bloom(state.blooms,color[i%3])})
+   }
+  }
+ }
+}
+function central(){
+ if(!state.motifs)return
+ at(0,-235,0,.95,()=>{
+ const thread=d=>{path(d,'#54341936',8);path(d,inks[state.tones],5);c.save();c.setLineDash([5,5]);path(d,'#fff5cd88',1.4);c.restore()}
+ if(state.motifs===1){
+  thread('M-24 -133L-43 -165L-14 -155L0 -178L14 -155L43 -165L24 -133Z M-23 -133Q-54 -94 0 -66Q54 -94 23 -133 M-28 -131Q-79 -102 -140 119Q-57 110 0 151Q57 110 140 119Q79 -102 28 -131 M-72 -66Q0 14 72 -66 M-75 122Q-26 10 0 -58Q26 10 75 122 M0 -177V-203M-12 -193H12 M-92 51Q-128 11 -88 5Q-65 13 -92 51 M92 51Q128 11 88 5Q65 13 92 51')
+  for(let y=12;y<=116;y+=21)circle(0,y,4,inks[state.tones])
+ }else{
+  thread('M-82 -94C-136 -85 -121 -160 -79 -155C-32 -151 -43 -99 -63 -94L-60 -75Q-23 -65 -17 -25L-4 8L-30 22L-54 -22L-39 -4Q-49 24 -42 37L-12 136Q-81 169 -163 130Q-128 80 -113 19L-115 -31L-138 16L-156 7Q-137 -72 -96 -75Z M-82 -94Q-120 -100 -118 -125Q-159 -72 -164 -6L-137 -42 M-111 19Q-85 25 -45 20 M-99 -75L-79 -49L-59 -75 M-81 26L-104 135 M-69 29L-51 133')
+  thread('M64 -103C32 -133 60 -184 89 -171Q134 -163 108 -104L110 -89L149 -71Q160 -58 166 18L147 24L124 -42L131 19L139 144L100 144L82 39L66 144L30 144L38 20L37 -39L19 9L0 5Q9 -62 21 -72L62 -89Z M62 -89L84 -36L110 -89 M82 -36L84 17M39 17L130 17 M61 -103Q82 -92 110 -104 M36 -79L63 -38L51 -34L81 9L116 -39L106 -42L127 -80')
+  thread('M0 -56C-37 -84 -12 -96 0 -79C16 -95 33 -80 0 -56Z')
+ }
+ })
+}
+function inscription(){
+ const t=el('verse').value.trim()
+ if(!t)return
+ c.save();c.font='italic 39px Georgia';let r=603
+ const glyphs=Array.from(t),widths=glyphs.map(x=>c.measureText(x).width+1.4)
+ let w=widths.reduce((a,b)=>a+b,0),scale=Math.min(1,2.86*r/w),angle=-w*scale/(2*r)
+ glyphs.forEach((ch,i)=>{let arc=widths[i]*scale/r;angle+=arc/2;at(r*Math.sin(angle),-r*Math.cos(angle),angle,scale,()=>{c.fillStyle=inks[state.tones];c.fillText(ch,0,0)});angle+=arc/2})
+ c.restore()
+}
 function garden(){
  if(!state.blooms)return
+ if(el('verse').value.trim())c.scale(.89,.89)
+ if(state.shapes>=4){vines();return}
  const arcs=[[[0,360]],[[40,140],[220,320]],[[18,162]],[[110,183],[290,363]]][state.shapes]
  seed=934
  for(const [start,end] of arcs){
@@ -83,15 +131,12 @@ function garden(){
   at(532,35,1.15,.67,()=>stem(100))
   for(let k=0;k<3;k++){circle(477+rand()*20,rand()*76,6,'#ca8e44');circle(572+rand()*22,rand()*74,5,'#fffbe4')}
  })
- for(let i=0;i<n;i++)at(0,0,start*Math.PI/180+(i+.5)*d,1,()=>at(i%2?542:520,0,1.57+rand()*.5-.25,i%3===0?1.29:.9,()=>bloom(state.blooms,shades[state.palettes][i%3])))
+ if(state.blooms!==6)for(let i=0;i<n;i++)at(0,0,start*Math.PI/180+(i+.5)*d,1,()=>at(i%2?542:520,0,1.57+rand()*.5-.25,i%3===0?1.29:.9,()=>bloom(state.blooms,shades[state.palettes][i%3])))
  }
 }
 function ribbon(){
  if(!state.bows)return
- at(0,282,0,.95,()=>{
- if(state.bows===2)for(let x of [-49,49]){
-  for(let [r,color] of [[84,'#895326'],[81,'#d49d43'],[77,'#fff1a0']]){c.beginPath();c.arc(x,18,r,0,tau);c.strokeStyle=color;c.lineWidth=6;c.stroke()}
- }
+ at(0,state.motifs?330:270,0,state.motifs?.66:.84,()=>{
  for(let dir of [-1,1]){
  c.save();c.scale(dir,1)
  for(let d of ['M0 0 C72 -96 215 -91 158 -22 Q113 28 0 0','M0 0 Q38 27 65 124']){
@@ -103,7 +148,7 @@ function ribbon(){
  })
 }
 const names=()=>[el('bride').value.trim(),el('groom').value.trim()].filter(Boolean)
-const date=()=>el('wedDate').value.split('-').reverse().join('.')
+const date=()=>{let d=el('wedDate').value.split('-').reverse();if(!d[0])return '';if(state.dates===2)d[2]=d[2].slice(-2);return d.join(state.dates===1?'/':'.')}
 function stitch(txt,y,size,font,max){
  c.font=size+'px "'+font+'", Georgia, serif'
  const m=c.measureText(txt),width=Math.max(m.width,m.actualBoundingBoxRight+m.actualBoundingBoxLeft)
@@ -115,17 +160,51 @@ function stitch(txt,y,size,font,max){
  c.restore()
 }
 function draw(){
- linen();c.save();c.translate(700,700);garden();ribbon();c.textAlign='center'
- const pair=names(),and=el('between').value,txt=pair.join(' '+and+' '),font=fonts[state.fonts],fs=state.fonts<4?141:102
+ linen();c.save();c.translate(700,700);c.save();garden();c.restore();c.textAlign='center';central();inscription()
+ const initials=state.layouts>=3,mono=state.layouts===4
+ const pair=names().map(s=>initials?Array.from(s)[0].toUpperCase():s)
+ const and=el('between').value,txt=pair.join(' '+and+' '),font=fonts[state.fonts],fs=state.fonts<4?141:102
  const two=pair.length===2&&(state.layouts===2||(!state.layouts&&txt.length>19))
- let mid=(date()?-55:0)-(state.bows?70:0)
- if(two){stitch(pair[0],mid-105,fs,font,655);stitch(and,mid,60,'Georgia',150);stitch(pair[1],mid+105,fs,font,735)}
- else if(txt)stitch(txt,mid,fs,font,815)
- if(date())stitch(date(),txt?mid+(two?236:142):0,47,'Georgia',560)
- c.restore()
+ const fig=state.motifs>0,verse=el('verse').value.trim()
+ const mid=fig?104:(date()?-48:0)-(state.bows?55:0)
+ const max=verse?715:810
+ if(mono&&txt){
+  pair.forEach((s,i)=>at(pair.length===1?0:(i?75:-75),mid+(pair.length===1?0:(i?30:-30)),0,1,()=>stitch(s,0,fig?125:195,font,177)))
+ }else if(two){
+  const gap=fig?67:95
+  stitch(pair[0],mid-gap,fig?86:fs*.88,font,verse?522:604)
+  stitch(and,mid,fig?35:47,'Georgia',120)
+  stitch(pair[1],mid+gap,fig?86:fs*.88,font,verse?589:680)
+ }else if(txt)stitch(txt,mid,initials?158:fs,font,max)
+ if(date())stitch(date(),fig?(two?247:222):txt?mid+(two?218:mono?191:150):0,fig?40:47,'Georgia',530)
+ ribbon();c.restore()
 }
 const stage=studio.querySelector('.velvet'),obj=studio.querySelector('.object3d'),wood=studio.querySelector('.bamboo'),sheet=studio.querySelector('.sheet')
 for(let i=1;i<=13;i++){const side=document.createElement('i');side.className='edgeRing';side.style.transform='translateZ(-'+i+'px)';wood.prepend(side)}
+const originals=[
+ [null,'Do zero',{}],
+ [35,'Oliveira em diagonal',{fonts:1,tones:1,blooms:6,shapes:7,bows:1}],
+ [12,'Iniciais com coração',{fonts:4,tones:1,blooms:4,palettes:1,shapes:8,bows:1,layouts:3},'♡'],
+ [10,'Azul e poesia',{fonts:0,tones:2,blooms:1,palettes:1,shapes:4,bows:1},'e'],
+ [15,'Meia-lua de rosas',{fonts:2,tones:1,blooms:1,palettes:6,shapes:6,bows:1,layouts:2}],
+ [16,'Nossa Senhora',{fonts:0,tones:6,blooms:1,palettes:6,shapes:5,bows:1,layouts:2,motifs:1,dates:1},'♡'],
+ [19,'Noivos em traço',{fonts:4,tones:6,blooms:2,palettes:1,shapes:5,bows:1,motifs:2}],
+ [18,'Monograma verde',{fonts:4,tones:0,blooms:2,palettes:4,shapes:8,bows:1,layouts:4,dates:2}],
+ [29,'Rosas brancas',{fonts:5,tones:0,blooms:1,palettes:7,shapes:4,bows:1}],
+ [31,'Jardim pastel',{fonts:2,tones:0,blooms:5,palettes:2,shapes:4,bows:1}],
+ [7,'Iniciais douradas',{fonts:4,tones:2,blooms:4,palettes:0,shapes:4,bows:1,layouts:3},'e'],
+ [33,'Monograma em branco',{fonts:1,tones:0,blooms:4,palettes:7,shapes:0,layouts:4}]
+]
+originals.forEach(([id,title,settings,join],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<b>'+(id?'<img alt="" loading="lazy" src="'+id+'.jpg">':'<i>+</i>')+'</b>'+title
+ b.onclick=()=>{
+ state={...initial,...settings,models:i};el('between').value=join||'&'
+ reset();swatches();update()
+ if(!reduced&&art.animate)art.animate([{opacity:.48,transform:'translateZ(1px) rotate(-4deg)'},{opacity:1,transform:'translateZ(1px)'}],{duration:380})
+ }
+ el('models').append(b)
+})
 function update(){
  cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)
  el('toneName').textContent=tones[state.tones]
@@ -140,7 +219,7 @@ function sample(canvas,i){
  else at(100,66,0,.88,()=>{
  at(-12,12,-1.15,.78,()=>stem(83))
  at(8,17,1.1,.75,()=>stem(94))
- bloom(i,shades[state.palettes][0])
+ if(i!==6)bloom(i,shades[state.palettes][0])
  if(i===5)at(35,3,0,.66,()=>bloom(2,shades[state.palettes][1]))
  })
  c=face
@@ -158,6 +237,7 @@ function group(k,items){
  else b.textContent=name
  b.onclick=()=>{
  if((k==='shapes'||k==='palettes')&&!state.blooms)state.blooms=1
+ if(k==='palettes'&&state.blooms===6)state.blooms=1
  state[k]=i
  if(k==='palettes')swatches()
  update()
@@ -166,16 +246,16 @@ function group(k,items){
  el(k).append(b)
  })
 }
-group('fonts',labels);group('tones',tones);group('blooms',flowers);group('palettes',palettes);group('shapes',shapes);group('cloths',cloths);group('bows',bows);group('layouts',layouts)
+group('fonts',labels);group('tones',tones);group('blooms',flowers);group('palettes',palettes);group('shapes',shapes);group('motifs',motifs);group('dates',dates);group('bows',bows);group('layouts',layouts)
 function message(){
- let data=['Nomes: '+(names().join(' '+el('between').value+' ')||'a definir'),date()?'Data: '+date():'','Letra: '+labels[state.fonts]+' ('+fonts[state.fonts]+')','Linha: '+tones[state.tones],'Tecido: '+cloths[state.cloths],state.blooms?'Flores: '+[flowers[state.blooms],palettes[state.palettes],shapes[state.shapes]].join(' · '):'Sem flores','Disposição: '+layouts[state.layouts],bows[state.bows]]
+ let data=['Nomes: '+(names().join(' '+el('between').value+' ')||'a definir'),date()?'Data: '+date():'','Letra: '+labels[state.fonts]+' ('+fonts[state.fonts]+')','Linha: '+tones[state.tones],'Tecido: Linho natural',state.models?'Inspiração: '+originals[state.models][1]:'',state.motifs?'Desenho: '+motifs[state.motifs]:'',el('verse').value.trim()?'Frase: '+el('verse').value.trim():'',state.blooms?'Flores: '+[flowers[state.blooms],palettes[state.palettes],shapes[state.shapes]].join(' · '):'Sem flores','Disposição: '+layouts[state.layouts],bows[state.bows]]
  return 'Oi, Aléxia! Montei uma prévia do meu bordado de casamento no site.\n'+data.filter(Boolean).join('\n')+'\nPode me passar um orçamento e o prazo?'
 }
 function go(n){
  step=n;options.forEach((d,i)=>d.hidden=i!==n);tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
- el('prevStep').hidden=!n;el('nextStep').hidden=n===3;el('sendArt').hidden=n!==3
- el('nextStep').textContent=['Escolher flores →','Ver acabamentos →','Pedir orçamento →'][n]||''
- if(n===3)el('brief').value=message()
+ el('prevStep').hidden=!n;el('nextStep').hidden=n===4;el('sendArt').hidden=n!==4
+ el('nextStep').textContent=['Personalizar nomes →','Escolher flores →','Ver acabamentos →','Pedir orçamento →'][n]||''
+ if(n===4)el('brief').value=message()
  sheet.scrollTop=0;el('studioNotice').textContent=''
  if(!reduced&&sheet.animate)options[n].animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:280})
 }
@@ -185,7 +265,7 @@ el('nextStep').onclick=()=>go(step+1)
 for(let id of ['bride','groom','between','wedDate'])el(id).oninput=update
 el('clearPiece').onclick=()=>{
  if(el('clearPiece').textContent==='Limpar bastidor'){el('clearPiece').textContent='Confirmar limpeza?';return}
- state={...initial};for(let id of ['bride','groom','wedDate'])el(id).value=''
+ state={...initial};for(let id of ['bride','groom','verse','wedDate'])el(id).value=''
  el('between').selectedIndex=0;swatches();reset();go(0);update()
 }
 function notice(txt){el('studioNotice').textContent=txt;sheet.scrollTop=sheet.scrollHeight}
