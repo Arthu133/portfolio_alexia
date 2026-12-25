@@ -143,9 +143,9 @@ if(!reduced){
   root.classList.add('magic');page.inert=true
   guard=setTimeout(finish,4600)
   if(replay)skip.focus({preventScroll:true})
-  const W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2)
+  let W=overlay.clientWidth,H=overlay.clientHeight,d=Math.min(devicePixelRatio||1,2)
   canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0)
-  const rect=svg.getBoundingClientRect(),s=rect.width/300
+  let rect=svg.getBoundingClientRect(),s=rect.width/300
   const glow=ctx.createRadialGradient(0,0,0,0,0,1)
   glow.addColorStop(0,'#fffce7');glow.addColorStop(.17,'#ffedafcc');glow.addColorStop(.5,'#ffcf6c42');glow.addColorStop(1,'#ffbf4600')
   function shine(x,y,r,a,star){
@@ -165,9 +165,14 @@ if(!reduced){
    try{
     let t=now-started
     if(t>=3350){finish();return}
+    if(W!==overlay.clientWidth||H!==overlay.clientHeight){
+     W=overlay.clientWidth;H=overlay.clientHeight
+     canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);particles=[]
+    }
+    rect=svg.getBoundingClientRect();s=rect.width/300
     let p=point(t),fade=1-ease((t-1490)/1220),appear=ease(t/480)
     veil.style.opacity=1-ease((t-1440)/1120)
-    spirit.style.opacity=appear*(1-ease((t-1430)/720))
+    spirit.style.opacity=appear*(1-ease((t-1400)/540))
     skip.style.opacity=fade
     if(t>=2520){page.inert=false;overlay.style.pointerEvents="none"}
     arm.setAttribute('transform','rotate('+p.angle+' 157 99)')
@@ -195,8 +200,15 @@ if(!reduced){
   }
   frame(started)
  }
- skip.onclick=finish
- document.addEventListener('keydown',e=>{if(playing&&e.key==='Escape')finish()})
+ function bypass(){
+  if(!playing)return
+  finish()
+  for(const el of document.querySelectorAll('.intro>*,.hoop,.orbit,.thread path')){
+   for(const anim of el.getAnimations())if(anim.playState!=='finished'&&anim.effect.getTiming().iterations===1)anim.finish()
+  }
+ }
+ skip.onclick=bypass
+ document.addEventListener('keydown',e=>{if(playing&&e.key==='Escape')bypass()})
  window.addEventListener('pagehide',finish)
  window.addEventListener('orientationchange',finish)
  $('#replay').onclick=()=>play(true)
