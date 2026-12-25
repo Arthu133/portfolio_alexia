@@ -262,7 +262,7 @@ function go(n){
 tabs.forEach((b,i)=>b.onclick=()=>go(i))
 el('prevStep').onclick=()=>go(step-1)
 el('nextStep').onclick=()=>go(step+1)
-for(let id of ['bride','groom','between','wedDate'])el(id).oninput=update
+for(let id of ['bride','groom','between','verse','wedDate'])el(id).oninput=update
 el('clearPiece').onclick=()=>{
  if(el('clearPiece').textContent==='Limpar bastidor'){el('clearPiece').textContent='Confirmar limpeza?';return}
  state={...initial};for(let id of ['bride','groom','verse','wedDate'])el(id).value=''
