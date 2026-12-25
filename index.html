@@ -1,5 +1,53 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fadas Artesãs · Bordados personalizados por Aléxia</title><meta name="description" content="Retratos bordados, porta-alianças, porta-maternidade, crochê e pinturas sob encomenda com Aléxia."><link rel="stylesheet" href="style.css">
 <body id="inicio">
+<style>
+#encanto{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate;color:#f8da95;overflow:hidden}
+html.magic #encanto{display:block;animation:safety 5s steps(1,end) forwards}
+@keyframes safety{to{visibility:hidden;pointer-events:none}}
+#veil,#glitter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#veil{background:radial-gradient(ellipse at 50% 43%,#35583c 0%,#183b2d 44%,#0e291f 100%)}
+#spirit{position:absolute;left:50%;top:47%;width:min(77vw,44vh,360px);transform:translate(-50%,-50%);text-align:center}
+#spirit svg{display:block;width:100%;height:auto;overflow:visible}
+#spirit .signature{font:500 clamp(38px,min(11vw,7vh),64px)/1 var(--serif);white-space:nowrap;letter-spacing:-.045em;color:#fff4d7;margin-top:-3%}
+#skip{position:absolute;right:clamp(16px,4vw,64px);bottom:max(26px,env(safe-area-inset-bottom));color:#fff1d1;font-size:14px;padding:12px 16px;border:1px solid #f4d48b61;border-radius:40px}
+#replay{font-size:14px;color:var(--gold)}
+@media(max-width:600px){footer{flex-wrap:wrap;row-gap:24px}#replay{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){#encanto,#replay{display:none!important}}
+</style>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&scrollY<10){
+ document.documentElement.classList.add('magic')
+ window.introGuard=setTimeout(()=>document.documentElement.classList.remove('magic'),4900)
+}
+</script>
+<div id="encanto">
+<div id="veil"></div>
+<div id="spirit" aria-hidden="true">
+<svg viewBox="0 0 300 260" fill="none">
+<defs>
+<linearGradient id="silk" x2=".65" y2="1"><stop stop-color="#fff9cc"/><stop offset=".5" stop-color="#f9da92"/><stop offset="1" stop-color="#c38b41"/></linearGradient>
+<linearGradient id="wingTint" x2="1" y2="1"><stop stop-color="#ffe6a8" stop-opacity=".44"/><stop offset="1" stop-color="#edc670" stop-opacity=".04"/></linearGradient>
+<g id="wingPair" stroke="#fce1a2" stroke-linecap="round">
+<path fill="url(#wingTint)" d="M141 118C91 113 57 83 49 36Q48 28 56 32C105 49 130 75 141 118ZM141 118C92 92 63 118 58 151C91 155 121 142 141 118Z"/>
+<path stroke-width=".8" d="M141 118Q81 87 53 36M73 64Q76 55 69 39M91 81Q93 63 82 46M91 81Q77 81 62 72M118 104Q119 83 100 60M138 118Q89 120 62 148M93 128Q83 131 70 129M107 124Q87 103 74 85M112 123Q94 131 91 146"/>
+<path stroke-dasharray="1 4" d="M61 42Q111 60 134 108M63 144Q70 115 108 117"/>
+</g>
+</defs>
+<g id="rings" stroke="#edd495" stroke-width=".78"><path stroke-dasharray="1 5" stroke-linecap="round" d="M150 240a112 112 0 1 1 .1 0"/><path opacity=".58" d="M48 174A112 112 0 0 0 131 238M208 32Q174 10 127 18M172 238A112 112 0 0 0 258 157"/></g>
+<g id="fairyFlight">
+<g id="flutter"><use href="#wingPair" transform="translate(141 118) rotate(21) scale(.74 .93) translate(-141 -118)" opacity=".78"/><use href="#wingPair"/></g>
+<g fill="url(#silk)">
+<path d="M145 147Q131 171 164 194L181 211Q184 214 190 210L194 198Q187 202 184 205L156 168L160 151Z"/>
+<path d="M126 148Q127 168 151 186L151 216Q148 225 157 231L165 235L158 220Q162 194 165 183L147 149Z"/>
+<path d="M150 93Q153 89 151 85C133 72 148 52 163 61Q171 65 170 73L174 78L170 79Q170 88 162 86Q157 89 164 96Q170 102 155 122Q165 138 191 144Q167 167 137 160Q112 158 91 146Q123 140 140 119Q132 103 143 96Z"/>
+<path d="M148 95Q131 96 118 111L99 111L87 106L92 114L121 118L144 106Z"/>
+<circle cx="140" cy="60" r="10"/>
+<path d="M160 64C150 78 130 61 128 84Q128 94 113 89C136 109 130 76 147 78Z"/>
+</g>
+<g stroke="#70512f" stroke-width="1.2" opacity=".8"><path d="M139 118L156 121M144 124Q134 141 110 152M150 125Q150 146 172 156M147 129Q146 147 137 159M143 75Q155 77 163 65M164 76q2 2 4 0"/></g>
+<g id="cast"><path fill="url(#silk)" d="M152 94Q163 92 181 89L199 75L203 79L185 97L155 104Z"/><path stroke="#ffe5a3" stroke-width="2.4" stroke-linecap="round" d="M195 85L235 39"/><circle cx="201" cy="78" r="4" fill="#ffde8f"/><path id="tip" fill="#fff3cb" d="M235 25Q236 38 246 39Q236 40 235 53Q234 40 224 39Q234 38 235 25"/></g>
+</g></svg><div class="signature">Fadas Artesãs</div></div>
+<canvas id="glitter" aria-hidden="true"></canvas><button id="skip">Pular abertura &nbsp; →</button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
 <symbol id="fairy" viewBox="0 0 100 100"><g fill="currentColor"><circle cx="49" cy="26" r="7"/><circle cx="54" cy="19" r="4"/><path d="M49 32Q38 32 36 46Q31 54 16 58Q36 70 62 60L50 47L52 37L70 23L69 21L49 34M43 61L58 76L52 91L58 87L63 75L51 60M32 61L42 82L59 95L47 81L41 62"/></g><g fill="none" stroke="currentColor" stroke-width="2"><path d="M41 41C5 -16 -8 31 41 41C-5 23 12 66 41 41M38 40Q25 46 22 55M60 11L76 31M66 18Q99 19 85 62T99 80M39 40Q17 17 10 20M40 41L15 45"/></g><path fill="currentColor" d="M78 1Q79 11 86 11Q79 12 78 20Q77 12 70 11Q77 10 78 1"/></symbol>
@@ -19,6 +67,6 @@
 <svg class="thread" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 16C132 20 140 123 360 73S503 4 488 34S647 121 831 71S1070 114 1224 61Q1350 8 1460 34" fill="none" stroke="currentColor" stroke-dasharray="6 6"/></svg></div>
 <section id="bordados"><small>✧ &nbsp; Portfólio &nbsp; ✧</small><h2>Escolha um tema</h2><div id="filters" role="group" aria-label="Temas dos bordados"></div><div id="result"><h3 aria-live="polite"></h3><button id="back">Trocar tema ↑</button></div><div id="grid"></div><button id="more" class="outline">Ver mais peças &nbsp; ↓</button></section>
 <section id="sobre"><img src="1.jpg" alt="Dois bastidores de santos vistos contra o céu" loading="lazy"><div><small>✧ &nbsp; A fada artesã</small><h2>Oi, eu sou a Aléxia!</h2><p>Quando você me manda uma foto, quero saber o que mais ama nela. Pode ser a covinha de um sorriso ou a orelhinha torta do seu cachorro. São esses detalhes que eu gosto de levar para o tecido.</p><p>Também faço bonecos de crochê e pinturas em paredes, garrafas e na pele. Se a sua ideia vai além do bastidor, quero ouvir também.</p><a class="link" href="https://www.instagram.com/artesas.fadas/" target="_blank" rel="noopener">@artesas.fadas ↗</a></div></section>
-<section id="encomendas"><small>✧ &nbsp; Como pedir</small><h2>O que você quer guardar?</h2><p>Me conte pelo Direct o que imaginou e para quando precisa. Se tiver uma foto ou uma peça favorita daqui, mande junto. Assim posso te orientar sobre tamanho, valor e prazo.</p><a class="cta" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener"><svg><use href="#ig"/></svg> Conversar com Aléxia ↗</a><footer><a href="#inicio">Fadas Artesãs ↑</a><a href="https://www.instagram.com/artesas.fadas/">@artesas.fadas</a></footer></section></main>
+<section id="encomendas"><small>✧ &nbsp; Como pedir</small><h2>O que você quer guardar?</h2><p>Me conte pelo Direct o que imaginou e para quando precisa. Se tiver uma foto ou uma peça favorita daqui, mande junto. Assim posso te orientar sobre tamanho, valor e prazo.</p><a class="cta" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener"><svg><use href="#ig"/></svg> Conversar com Aléxia ↗</a><footer><button id="replay">✧ Rever abertura</button><a href="#inicio">Fadas Artesãs ↑</a><a href="https://www.instagram.com/artesas.fadas/">@artesas.fadas</a></footer></section></main>
 <dialog><button id="close" aria-label="Fechar">×</button><div class="detail"><div class="view"><button id="lens" aria-label="Ampliar foto"><img alt=""><span>＋ Ampliar</span></button><div id="thumbs"></div></div><div><small></small><h2></h2><p>Gostou desta peça? Copie a mensagem e cole no Direct para pedir um orçamento.</p><textarea aria-label="Mensagem de encomenda" rows="4"></textarea><button id="copy" class="outline">Copiar mensagem</button><a class="cta" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener">Abrir Direct ↗</a><div class="controls"><button aria-label="Peça anterior">←</button><em></em><button aria-label="Próxima peça">→</button></div></div></div></dialog>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=fada1"></script></body></html>
