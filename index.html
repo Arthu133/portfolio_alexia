@@ -15,7 +15,7 @@ html.magic #encanto{display:block;animation:safety 5s steps(1,end) forwards}
 @media(prefers-reduced-motion:reduce){#encanto,#replay{display:none!important}}
 </style>
 <script>
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash&&scrollY<10){
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  document.documentElement.classList.add('magic')
  window.introGuard=setTimeout(()=>document.documentElement.classList.remove('magic'),4900)
 }
