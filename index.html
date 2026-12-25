@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fadas Artesãs · Bordados personalizados por Aléxia</title><meta name="description" content="Retratos bordados, porta-alianças, porta-maternidade, crochê e pinturas sob encomenda com Aléxia."><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fadas Artesãs · Bordados personalizados por Aléxia</title><meta name="description" content="Retratos bordados, porta-alianças, porta-maternidade, crochê e pinturas sob encomenda com Aléxia."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="atelier.css?v=1">
 <body id="inicio">
 <style>
 #encanto{display:none;position:fixed;inset:0;z-index:1000;isolation:isolate;color:#f8da95;overflow:hidden}
@@ -58,7 +58,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 <div class="hero"><div class="intro"><small>✧ &nbsp; Feito à mão por Aléxia</small>
 <h1>Sua história,<br><i>ponto a ponto.</i></h1>
 <p>Bordados personalizados para guardar uma lembrança, celebrar uma chegada ou dizer “eu te amo”.</p>
-<a href="#bordados" class="cta">Explorar por tema <span>↓</span></a><a href="#encomendas" class="link">Pedir orçamento ↗</a></div>
+<button class="cta" id="startStudio" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#fairy"/></svg>Monte seu bordado</button><a href="#bordados" class="link">Ver bordados ↓</a></div>
 <div class="show"><div class="scene"><div id="dust" aria-hidden="true"></div>
 <svg class="orbit" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="226" fill="none" stroke="currentColor" stroke-dasharray="3 6"/><g id="sprigs"></g></svg>
 <button class="hoop" aria-label="Ampliar bordado em destaque"><span class="fabric"><img src="9.jpg" alt="Buquê de flores bordado"></span></button>
@@ -69,4 +69,43 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 <section id="sobre"><img src="1.jpg" alt="Dois bastidores de santos vistos contra o céu" loading="lazy"><div><small>✧ &nbsp; A fada artesã</small><h2>Oi, eu sou a Aléxia!</h2><p>Quando você me manda uma foto, quero saber o que mais ama nela. Pode ser a covinha de um sorriso ou a orelhinha torta do seu cachorro. São esses detalhes que eu gosto de levar para o tecido.</p><p>Também faço bonecos de crochê e pinturas em paredes, garrafas e na pele. Se a sua ideia vai além do bastidor, quero ouvir também.</p><a class="link" href="https://www.instagram.com/artesas.fadas/" target="_blank" rel="noopener">@artesas.fadas ↗</a></div></section>
 <section id="encomendas"><small>✧ &nbsp; Como pedir</small><h2>O que você quer guardar?</h2><p>Me conte pelo Direct o que imaginou e para quando precisa. Se tiver uma foto ou uma peça favorita daqui, mande junto. Assim posso te orientar sobre tamanho, valor e prazo.</p><a class="cta" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener"><svg><use href="#ig"/></svg> Conversar com Aléxia ↗</a><footer><button id="replay">✧ Rever abertura</button><a href="#inicio">Fadas Artesãs ↑</a><a href="https://www.instagram.com/artesas.fadas/">@artesas.fadas</a></footer></section></main>
 <dialog><button id="close" aria-label="Fechar">×</button><div class="detail"><div class="view"><button id="lens" aria-label="Ampliar foto"><img alt=""><span>＋ Ampliar</span></button><div id="thumbs"></div></div><div><small></small><h2></h2><p>Gostou desta peça? Copie a mensagem e cole no Direct para pedir um orçamento.</p><textarea aria-label="Mensagem de encomenda" rows="4"></textarea><button id="copy" class="outline">Copiar mensagem</button><a class="cta" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener">Abrir Direct ↗</a><div class="controls"><button aria-label="Peça anterior">←</button><em></em><button aria-label="Próxima peça">→</button></div></div></div></dialog>
-<script src="app.js?v=fada2"></script></body></html>
+<dialog id="studio" aria-labelledby="studioTitle">
+<div class="atelier">
+<div class="studioTop"><button id="leave" aria-label="Voltar ao portfólio">← <span>Voltar</span></button><div><svg><use href="#fairy"/></svg> Fadas Artesãs</div><button id="saveArt" aria-label="Salvar prévia em PNG">Salvar <span>prévia</span> ↓</button></div>
+<div class="workbench">
+<div class="velvet">
+<div class="halo"></div><div class="object3d">
+<div class="bamboo"><div class="clamp"><i></i></div><canvas id="fabricPreview" width="1400" height="1400" aria-label="Prévia do seu bastidor de casamento"></canvas></div>
+</div>
+<div class="tools"><button id="tilt" aria-pressed="false">◇ Inclinar 3D</button><button id="magnify" aria-pressed="false">＋ Ampliar</button></div>
+</div>
+<div class="paper"><div class="sheet">
+<small>✧ &nbsp; Casamento</small><h2 id="studioTitle">Monte seu bordado</h2>
+<div class="steps"><button>Nomes</button><button>Flores</button><button>Acabamento</button></div>
+<div class="options">
+<div class="pair"><label>Noiva<input id="bride" placeholder="Nome da noiva" maxlength="32" autocomplete="off"></label><label>Noivo<input id="groom" placeholder="Nome do noivo" maxlength="32" autocomplete="off"></label></div>
+<div class="join"><label>Entre os nomes<select id="between"><option>&amp;</option><option>e</option><option>♡</option><option>+</option></select></label><label>Data <em>opcional</em><input type="date" id="wedDate" min="1900-01-01" max="2199-12-31"></label></div>
+<h4>Estilo da letra</h4><div class="samples" id="fonts"></div>
+<h4>Cor da linha <span id="toneName"></span></h4><div class="colors" id="tones"></div>
+</div>
+<div class="options" hidden>
+<h4>Escolha as flores</h4><div class="samples" id="blooms"></div>
+<h4>Paleta das flores <span id="paletteName"></span></h4><div class="colors" id="palettes"></div>
+<h4>Composição</h4><div class="choices" id="shapes"></div>
+</div>
+<div class="options" hidden>
+<h4>Tecido</h4><div class="choices" id="cloths"></div>
+<h4>Detalhe para as alianças</h4><div class="choices" id="bows"></div>
+<h4>Disposição dos nomes</h4><div class="choices" id="layouts"></div>
+<button id="clearPiece">Limpar bastidor</button>
+</div>
+<div class="options" hidden>
+<h3>Do desenho à agulha</h3><p>Salve a prévia e envie a imagem com a mensagem pelo Direct. A Aléxia confirma os detalhes, o valor e o prazo com você.</p>
+<textarea id="brief" aria-label="Mensagem para a Aléxia" rows="5"></textarea>
+<button id="copyArt" class="outline">Copiar mensagem</button> <button id="saveAgain" class="outline">Baixar PNG ↓</button>
+</div>
+<div id="studioNotice" role="status"></div>
+</div>
+<div class="stepFoot"><button id="prevStep" aria-label="Etapa anterior">←</button><button id="nextStep"></button><a id="sendArt" href="https://ig.me/m/artesas.fadas" target="_blank" rel="noopener" hidden>Abrir Direct ↗</a><div>Prévia ilustrativa. Cores e pontos podem variar na peça feita à mão.</div></div>
+</div></div></div></dialog>
+<script src="app.js?v=fada2"></script><script src="atelier.js?v=1"></script></body></html>
